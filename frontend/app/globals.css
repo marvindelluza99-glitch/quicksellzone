@@ -40,3 +40,10 @@ footer{background:#11111f;color:#b4b2c8;padding:48px 6% 20px}footer h3,footer h4
 @media(max-width:1050px){.burger{display:inline-flex}.menu{display:none;width:100%;flex-direction:column}.menu.open{display:flex}}
 @media(max-width:600px){.grid>.card{width:100%;max-width:340px}section{padding:40px 5%}.cta{margin:32px 4%}.cols{flex-direction:column;text-align:center}.cols>div{margin:auto;align-items:center}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}}
+.promo{margin:20px 6%;padding:24px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#11111f,#7000e8)}
+.promo-body{display:flex;flex-wrap:wrap;align-items:center;gap:28px}.promo-body>img{flex:1 1 280px;min-width:0;max-width:460px;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.promo-text{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}.promo h2{margin:8px 0;font-size:clamp(1.5rem,3.5vw,2.4rem)}.promo p{margin:0 0 16px;color:#e4e1f5}
+.promo-badge{display:inline-block;background:#ffd43b;color:#11111f;font-weight:800;border-radius:8px;padding:4px 12px}
+.promo-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}.promo-dots button{width:12px;height:12px;padding:0;border-radius:99px;background:#ffffff55}.promo-dots button.on{background:#fff}
+.promo-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:0 auto 24px;text-align:left}.promo-form label{display:grid;gap:4px;min-width:0;font-weight:600}.promo-form input{width:100%;min-width:0}.promo-form .wide{grid-column:1/-1}.promo-form .check{display:flex;align-items:center;gap:8px}.promo-form .check input{width:auto}
+@media(max-width:600px){.promo-form{grid-template-columns:1fr}}

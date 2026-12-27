@@ -1,7 +1,9 @@
 import 'sweetalert2/dist/sweetalert2.min.css';
 import './globals.css';
+import './polish.css';
 import Link from 'next/link';
 import Nav from './nav';
+import Site from './site';
 export const metadata = { title: 'QuickSellZone', description: 'A convenient marketplace for your Roblox essentials.' };
 export default function Layout({ children }) {
   return (
@@ -11,6 +13,7 @@ export default function Layout({ children }) {
         <div className="intro" aria-hidden="true"><img src="/logo-white.png" alt="" /><b>QuickSell<em>Zone</em></b><small>Made to move at your speed.</small><i /></div>
         <Nav />
         <main>{children}</main>
+        <Site />
         <footer>
           <div className="cols">
             <div><h3><img src="/logo-white.png" alt="" />QuickSell<em>Zone</em></h3><p>A convenient marketplace for your Roblox essentials.</p></div>

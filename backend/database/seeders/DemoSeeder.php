@@ -1,28 +1,29 @@
 <?php
 namespace Database\Seeders;
 
-use App\Models\{Category, Product};
+use App\Models\{User, Order, Product};
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DemoSeeder extends Seeder
 {
-    public function run(): void
-    {
-        $shop = [
-            'Robux (Game Pass)' => [['100 Robux', 75], ['400 Robux', 280], ['800 Robux', 540], ['1000 Robux', 660], ['2000 Robux', 1300], ['5000 Robux', 3200]],
-            'Limiteds' => [['Violet Crown', 2500], ['Shadow Wings', 1800], ['Neon Visor', 950], ['Frost Horns', 1200], ['Galaxy Hood', 3100], ['Golden Headset', 2100]],
-            'Blox Fruits' => [['Demo Fruit Bundle', 350], ['Demo Sword Pack', 220], ['Demo Starter Pack', 90], ['Demo Rare Fruit', 600]],
-            'Adopt Me' => [['Demo Dragon Pet', 480], ['Demo Unicorn Pet', 420], ['Demo Pet Egg', 120], ['Demo Ride Potion', 150]],
-            'Grow a Garden' => [['Demo Seed Pack', 80], ['Demo Rare Plant', 260], ['Demo Garden Pet', 310], ['Demo Gear Set', 140]],
-        ];
-        foreach ($shop as $game => $items) {
-            $c = Category::firstOrCreate(['name' => $game]);
-            foreach ($items as $i => [$name, $price]) {
-                Product::firstOrCreate(['name' => $name, 'category_id' => $c->id], [
-                    'description' => 'Demo item', 'price' => $price, 'stock' => 3 + $i,
-                    'delivery_time' => ['20 minutes', '1 hour', '5 hours', '1 day'][$i % 4],
-                ]);
-            }
+    public function run(): void {
+        abort_if(app()->isProduction() || User::where('email', 'like', '%@demo.test')->exists(), 500, 'Demo data already exists or this is production.');
+        $products = Product::all();
+        $users = collect(range(1, 14))->map(function ($i) {
+            $u = (new User)->forceFill(['name' => "Demo Customer $i", 'email' => "demo$i@demo.test", 'password' => Hash::make(Str::random(20)),
+                'status' => $i > 11 ? 'pending' : 'approved', 'gender' => $i % 2 ? 'Female' : 'Male', 'age' => rand(18, 40),
+                'phone' => '0900000000', 'address' => 'Demo address, ' . ['Metro Manila', 'Cebu', 'Davao del Sur', 'Catanduanes', 'Albay', 'Pampanga', 'Iloilo', 'Batangas'][$i % 8], 'created_at' => now()->subDays(rand(0, 150))]);
+            $u->save();
+            return $u;
+        });
+        $statuses = ['completed', 'completed', 'completed', 'delivered', 'delivering', 'paid', 'pending_payment', 'cancelled', 'refunded'];
+        for ($i = 0; $i < 90; $i++) {
+            $p = $products->random();
+            (new Order)->forceFill(['user_id' => $users->take(11)->random()->id, 'product_id' => $p->id, 'roblox_username' => 'DemoUser', 'price' => $p->price,
+                'delivery_time' => $p->delivery_time, 'status' => $statuses[array_rand($statuses)],
+                'created_at' => now()->subDays($i < 25 ? rand(0, 6) : rand(7, 170))])->save();
         }
     }
 }

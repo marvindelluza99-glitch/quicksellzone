@@ -1,0 +1,8 @@
+.ad{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#0b0718b3;animation:adfade .3s}
+.ad-box{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:24px;color:#fff;text-align:center;padding:30px 22px 24px;background:radial-gradient(circle at 100% 0,#c026d3,transparent 55%),linear-gradient(140deg,#12111f,#7000e8);box-shadow:0 30px 80px #0008;animation:adpop .5s cubic-bezier(.2,1.4,.4,1)}
+.ad-box h2{margin:0 0 6px;color:#fff;font-size:clamp(1.6rem,6vw,2.3rem)}.ad-box p{margin:0 0 18px;color:#e9ddff}
+.ad-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}.ad-items div{padding:10px;border-radius:14px;background:#ffffff1a}.ad-items img{width:100%;height:80px;object-fit:contain}.ad-items b{display:block;font-size:.85rem}
+.ad-box a{display:inline-block;padding:12px 34px;border-radius:99px;background:#fff;color:#5b00c2;font-weight:800;text-decoration:none}
+.ad-box .ad-x{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border-radius:50%;background:#ffffff26;color:#fff;border:0;box-shadow:none}
+@keyframes adfade{from{opacity:0}}@keyframes adpop{from{opacity:0;transform:translateY(40px) scale(.85)}}
+@media(prefers-reduced-motion:reduce){.ad,.ad-box{animation:none}}
